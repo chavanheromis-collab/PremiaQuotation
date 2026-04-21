@@ -1,340 +1,267 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chavan Motors - Quotation</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      min-height: 100vh;
-      padding: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    
-    .container {
-      max-width: 450px;
-      width: 100%;
-    }
-    
-    .card {
-      background: white;
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-      animation: slideUp 0.5s ease-out;
-      margin-bottom: 20px;
-    }
-    
-    @keyframes slideUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    
-    .header {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-    
-    .header h1 {
-      font-size: 24px;
-      color: #333;
-      margin-bottom: 8px;
-    }
-    
-    .header p {
-      color: #666;
-      font-size: 14px;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chavan Motors - Quotation</title>
 
-    .model-label {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      color: white;
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: bold;
-      margin-bottom: 12px;
-      text-align: center;
-    }
-    
-    .image-container {
-      position: relative;
-      margin: 20px 0;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #f5f5f5;
-      min-height: 200px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
+<style>
+body{
+  font-family:Arial;
+  background:linear-gradient(135deg,#667eea,#764ba2);
+  display:flex;justify-content:center;align-items:center;
+  min-height:100vh;margin:0;
+}
+.container{max-width:450px;width:100%;padding:20px;}
+.card{
+  background:white;padding:20px;border-radius:20px;
+  margin-bottom:20px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.25);
+}
+.loading{
+  text-align:center;
+  padding:40px 10px;
+}
+.loading h1{font-size:22px;margin-bottom:15px;}
+.loading p{font-size:18px;color:#555;}
 
-    .image-container::after {
-      content: "👆 Tap to open image";
-      position: absolute;
-      bottom: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(0,0,0,0.7);
-      color: white;
-      padding: 8px 16px;
-      border-radius: 20px;
-      font-size: 12px;
-      opacity: 0;
-      animation: fadeInOut 3s ease-in-out infinite;
-    }
+.model-title{
+  font-size:18px;
+  font-weight:bold;
+  margin-bottom:10px;
+}
 
-    @keyframes fadeInOut {
-      0%, 100% { opacity: 0; }
-      50% { opacity: 1; }
-    }
-    
-    .quote-img {
-      width: 100%;
-      height: auto;
-      display: block;
-      max-height: 500px;
-      object-fit: contain;
-    }
-    
-    .loading {
-      text-align: center;
-      padding: 40px 20px;
-      color: #999;
-    }
-    
-    .spinner {
-      border: 3px solid #f3f3f3;
-      border-top: 3px solid #667eea;
-      border-radius: 50%;
-      width: 40px;
-      height: 40px;
-      animation: spin 1s linear infinite;
-      margin: 0 auto 16px;
-    }
-    
-    @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-    
-    .btn {
-      width: 100%;
-      padding: 16px;
-      border: none;
-      border-radius: 12px;
-      font-size: 16px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.3s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-    }
-    
-    .btn-whatsapp {
-      background: #25D366;
-      color: white;
-      margin-bottom: 12px;
-    }
-    
-    .btn-whatsapp:active {
-      background: #128C7E;
-      transform: scale(0.98);
-    }
-    
-    .instructions {
-      background: #f8f9fa;
-      border-radius: 12px;
-      padding: 16px;
-      margin-top: 16px;
-    }
-    
-    .instructions h3 {
-      font-size: 14px;
-      color: #333;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    
-    .instructions ol {
-      padding-left: 20px;
-      color: #666;
-      font-size: 13px;
-      line-height: 1.8;
-    }
+.image-container{
+  min-height:200px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+}
 
-    .instructions strong {
-      color: #25D366;
-    }
-    
-    .error {
-      text-align: center;
-      padding: 40px 20px;
-    }
-    
-    .error-icon {
-      font-size: 48px;
-      margin-bottom: 16px;
-    }
-    
-    .error h2 {
-      color: #e74c3c;
-      font-size: 18px;
-      margin-bottom: 8px;
-    }
-    
-    .error p {
-      color: #666;
-      font-size: 14px;
-      line-height: 1.6;
-    }
+.quote-img{
+  width:100%;
+  max-height:500px;
+  object-fit:contain;
+}
 
-    .whatsapp-section {
-      position: sticky;
-      bottom: 0;
-      background: white;
-      padding: 16px 24px;
-      border-radius: 20px 20px 0 0;
-      box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
-      margin: 0 -20px -20px -20px;
-    }
-  </style>
+.btn{
+  width:100%;
+  padding:15px;
+  background:#25D366;
+  color:white;
+  border:none;
+  border-radius:12px;
+  font-weight:bold;
+}
+
+.info-box{
+  background:#f8f9fa;
+  padding:15px;
+  border-radius:12px;
+  font-size:15px;
+  margin-top:15px;
+}
+
+.highlight{
+  background:#fff3cd;
+  color:#856404;
+  padding:6px 10px;
+  border-radius:8px;
+  font-weight:bold;
+  display:inline-block;
+}
+
+.error{text-align:center;padding:20px;}
+</style>
 </head>
+
 <body>
-  <div class="container">
+
+<div class="container">
+<div class="card">
+
+<div id="content">
+<div class="loading">
+  <h1>⏳ Preparing Your Quotation...</h1>
+  <p id="loadingText">🔍 Checking your details...</p>
+</div>
+</div>
+
+</div>
+</div>
+
+<script>
+
+// PARAMS
+const params = new URLSearchParams(window.location.search);
+const customer = params.get("cust");
+const row = params.get("row");
+const name = params.get("custname") || "Customer";
+const dse = params.get("dse");
+const dsemob = params.get("dsemob");
+
+// LOADING TEXT
+const msgs = [
+  "🔍 Checking your details...",
+  "📱 Verifying customer record...",
+  "📂 Fetching quotation data...",
+  "🖼️ Preparing images...",
+  "🚀 Almost ready..."
+];
+
+let i=0;
+const interval=setInterval(()=>{
+  const el=document.getElementById("loadingText");
+  if(el){
+    el.textContent=msgs[i];
+    i=(i+1)%msgs.length;
+  }
+},1200);
+
+// FETCH
+async function fetchData(){
+  const url=`https://script.google.com/macros/s/AKfycbzNl4HeIBBqQ799FSX9EaaZbvgrfQbCLWfXQNh552c2YM0TiH3dO-B-fpC31Vz1d1xW/exec?cust=${customer}&row=${row}`;
+  const res=await fetch(url);
+  const data=await res.json();
+  if(data.error) throw new Error();
+  return data;
+}
+
+// TIME CHECK
+function handleTime(timestamp){
+
+  const now = new Date();
+  const ts = new Date(timestamp);
+  const diff = (now - ts)/1000;
+
+  if(diff < 30){
+    let sec = 15;
+
+    document.getElementById("content").innerHTML =
+    `<div class="loading">
+      <h2>⏳ Generating Quotation...</h2>
+      <p>⏱️ Please wait <span id="count">${sec}</span> sec</p>
+    </div>`;
+
+    const int = setInterval(()=>{
+      sec--;
+      document.getElementById("count").innerText = sec;
+
+      if(sec <= 0){
+        clearInterval(int);
+        location.reload();
+      }
+    },1000);
+
+    return true;
+  }
+
+  if(diff < 60){
+    document.getElementById("content").innerHTML =
+    `<div class="card">
+      <h3>🚀 Quotation Ready</h3>
+      <p>🔄 Please refresh this page</p>
+    </div>`;
+    return true;
+  }
+
+  return false;
+}
+
+// INIT
+init();
+
+async function init(){
+  try{
+    const data = await fetchData();
+
+    clearInterval(interval);
+
+    if(handleTime(data.timestamp)) return;
+
+    load(data);
+
+  }catch{
+    clearInterval(interval);
+    noData();
+  }
+}
+
+// LOAD
+function load(data){
+
+let html="";
+
+function renderModel(model, url, label){
+
+  if(model && !url){
+    return `
     <div class="card">
-      <div class="header">
-        <h1>🚗 Chavan Motors</h1>
-        <p>Your Quotation is Ready</p>
+      <div class="model-title">${label}</div>
+      <p>⚠️ Quotation not generated</p>
+
+      <div class="info-box">
+      📱 Go to AppSheet → <br><br>
+      👉 <span class="highlight">Select Customer ${name}</span><br>
+      ✏️ Edit → Save → Reopen
       </div>
-      
-      <div id="content">
-        <div class="loading">
-          <div class="spinner"></div>
-          <p>Loading your quotations...</p>
-        </div>
+    </div>`;
+  }
+
+  if(url){
+
+    const img=`https://drive.google.com/thumbnail?id=${url}&sz=w1000`;
+    const full=`https://drive.google.com/uc?export=view&id=${url}`;
+
+    return `
+    <div class="card">
+      <div class="model-title">${label}</div>
+
+      <div class="image-container" onclick="window.open('${full}','_blank')">
+        <img class="quote-img" src="${img}">
       </div>
-    </div>
-  </div>
+    </div>`;
+  }
 
-  <script>
-    // Get URL parameters
-    const params = new URLSearchParams(window.location.search);
-    const fileId1 = params.get("fileId1");
-    const fileId2 = params.get("fileId2");
-    const fileId3 = params.get("fileId3");
-    const customer = params.get("cust");
-    const name = params.get("custname");
-    const dse = params.get("dse");
-    const dsemob = params.get("dsemob");
+  return "";
+}
 
-    console.log("Parameters:", { fileId1, fileId2, fileId3, customer, name });
+html += renderModel(data.model1, data.url1, "🚘 Model 1");
+html += renderModel(data.model2, data.url2, "🚘 Model 2");
+html += renderModel(data.model3, data.url3, "🚘 Model 3");
 
-    // Validate required parameters
-    if (!customer || !name) {
-      showError("Missing required information", "Please use the link from AppSheet");
-    } else if (!fileId1 && !fileId2 && !fileId3) {
-      showError("No quotations found", "No models have been selected");
-    } else {
-      loadImages();
-    }
+html += `
+<div class="card">
+<button class="btn" onclick="send()">💬 Send WhatsApp</button>
 
-    function loadImages() {
-      const models = [
-        { id: fileId1, label: "Model 1" },
-        { id: fileId2, label: "Model 2" },
-        { id: fileId3, label: "Model 3" }
-      ];
+<div class="info-box">
+<strong>📤 How to share Quotation:</strong>
+<ol>
+<li>👆 Long Press on image</li>
+<li>📋 Copy Image</li>
+<li>📤 Share → WhatsApp</li>
+<li>✅ Send</li>
+</ol>
+</div>
 
-      let contentHtml = '';
-      let modelCount = 0;
+</div>`;
 
-      // Generate HTML for each available model
-      models.forEach((model, index) => {
-        if (model.id) {
-          modelCount++;
-          const imgUrl = `https://drive.google.com/thumbnail?id=${model.id}&sz=w1000`;
-          const directImageUrl = `https://drive.google.com/uc?export=view&id=${model.id}`;
-          
-          contentHtml += `
-            <div class="card">
-              <div class="model-label">${model.label}</div>
-              <div class="image-container" onclick="window.open('${directImageUrl}', '_blank')">
-                <img class="quote-img" src="${imgUrl}" alt="${model.label} Quotation">
-              </div>
-            </div>
-          `;
-        }
-      });
+document.getElementById("content").innerHTML = html;
 
-      // Add WhatsApp button and instructions
-      contentHtml += `
-        <div class="card">
-          <button class="btn btn-whatsapp" onclick="sendWhatsApp()">
-            <span style="font-size: 20px;">💬</span>
-            Send WhatsApp Message
-          </button>
-          
-          <div class="instructions">
-            <h3>📤 How to share ${modelCount > 1 ? 'images' : 'the image'} (NO URL attached):</h3>
-            <ol>
-              <li><strong>Tap any image above</strong> - it will open in full screen</li>
-              <li><strong>Long-press</strong> the full-screen image</li>
-              <li>Select <strong>"Share"</strong> from the menu</li>
-              <li>Choose <strong>WhatsApp</strong> → Select customer → Send</li>
-              <li>✅ <strong>Only the image will be shared - no webpage link!</strong></li>
-              ${modelCount > 1 ? '<li>Repeat for other models if needed</li>' : ''}
-            </ol>
-          </div>
-        </div>
-      `;
+// IMAGE FALLBACK
+document.querySelectorAll(".quote-img").forEach(img=>{
+img.onerror=function(){
+img.src=img.src.replace("thumbnail","uc?export=view&id=");
+};
+});
 
-      document.getElementById('content').innerHTML = contentHtml;
+}
 
-      // Check if images loaded successfully
-      document.querySelectorAll('.quote-img').forEach((img, index) => {
-        img.onload = function() {
-          console.log(`✅ Model ${index + 1} loaded successfully`);
-        };
-        
-        img.onerror = function() {
-          this.parentElement.innerHTML = `
-            <div class="error">
-              <div class="error-icon">⚠️</div>
-              <h2>Image not found</h2>
-              <p>Model ${index + 1} could not be loaded</p>
-            </div>
-          `;
-        };
-      });
-    }
+// WHATSAPP
+function send(){
 
-    function sendWhatsApp() {
-      const modelCount = [fileId1, fileId2, fileId3].filter(id => id).length;
-      const modelsText = modelCount > 1 ? `${modelCount} quotations` : 'quotation';
-
-      const message = `🙏 Hello ${name},
+const msg=`🙏 Hello ${name},
 
 Welcome to *Chavan Automobiles* 🚘
 
@@ -348,21 +275,19 @@ For quick support, contact:
 Thank you for choosing us!
 *Chavan Automobiles Team*`;
 
+window.location.href=`https://wa.me/${customer}?text=${encodeURIComponent(msg)}`;
+}
 
-      const whatsappUrl = `https://wa.me/${customer}?text=${encodeURIComponent(message)}`;
-      window.location.href = whatsappUrl;
-    }
+// NO DATA
+function noData(){
+document.getElementById("content").innerHTML =
+`<div class="card error">
+<h3>⚠️ Quotation Not Found</h3>
+<p>📱 Go to AppSheet → ✏️ Edit → Save → Reopen</p>
+</div>`;
+}
 
-    function showError(title, message) {
-      document.getElementById('content').innerHTML = `
-        <div class="error">
-          <div class="error-icon">⚠️</div>
-          <h2>${title}</h2>
-          <p>${message}</p>
-        </div>
-      `;
-    }
-  </script>
+</script>
+
 </body>
 </html>
-
